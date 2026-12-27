@@ -57,7 +57,7 @@ Lỗi được ghi vào thao tác đang chạy để BILLmanager tự chạy l�
 ## Đã kiểm thử
 
 1. CI: chạy chính chương trình module như BILLmanager chạy, với BILLmanager mô phỏng (CSDL SQLite có các cột của BILLmanager, `mgrctl` giả) và User API giả có trạng thái: đặt mua + thanh toán + kích hoạt, chạy lại không đặt lần hai, tìm sản phẩm theo tham số/Product map/tên nội bộ, hoá đơn chưa trả rồi chạy lại, gia hạn mỗi kỳ một lần, tạm ngưng theo đúng nhóm, đổi biểu giá và hoàn tác, đồng bộ, đóng.
-2. OTE: Chưa chạy trên OTE.
+2. OTE: 27/12/2026, sản phẩm 3028 (CLF-01), chu kỳ 1 tháng: `open` (đặt mua + trả bằng số dư + `hitechcloudcloudserver.open`), `sync_item`, `prolong`, `close` chạy được với OTE API thật. `suspend`/`resume` gọi tới API nhưng OTE trả 501 `ote_not_simulated` cho tuyến VM của dịch vụ mô phỏng này; module báo lỗi về BILLmanager đúng cách. Chưa kiểm trên production.
 
 ## Giấy phép
 
